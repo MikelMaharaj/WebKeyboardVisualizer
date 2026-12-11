@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FUN60 Studio Lite</title>
+<style>
+  body { margin: 0 auto; max-width: 640px; padding: 24px 16px; background: #14171c; color: #e8eaed; font: 15px/1.5 system-ui, sans-serif; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p { color: #9aa3af; margin: 4px 0 16px; }
+  canvas { width: 100%; height: auto; background: #1b1f26; border-radius: 10px; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0; align-items: end; }
+  label { display: grid; gap: 4px; font-size: 13px; color: #9aa3af; }
+  button, select, input { font: inherit; }
+  button, select { background: #252a33; color: #e8eaed; border: 1px solid #3a414d; border-radius: 6px; padding: 7px 12px; }
+  button:disabled { opacity: .4; }
+  [hidden] { display: none !important; }
+  h2 { font-size: 15px; margin: 22px 0 0; border-top: 1px solid #2d333d; padding-top: 14px; }
+  input[type=text], input[type=number] { background: #252a33; color: #e8eaed; border: 1px solid #3a414d; border-radius: 6px; padding: 7px 10px; }
+  #minutes { width: 80px; }
+  #keys { font: 13px ui-monospace, monospace; }
+  #status { color: #e8eaed; min-height: 1.5em; }
+  #info { font: 12px ui-monospace, monospace; word-break: break-all; }
+</style>
+</head>
+<body>
+  <h1>FUN60 Studio Lite</h1>
+  <p>Unofficial, open-source lighting and visualizer app. Close the MonsGeek driver first.</p>
+  <canvas id="preview" width="640" height="250"></canvas>
+  <div class="row">
+    <button id="connect">1. Connect keyboard</button>
+    <label>Show
+      <select id="mode">
+        <option value="audio">Audio bars</option>
+        <option value="anim">Animation</option>
+        <option value="timer">Timer</option>
+        <option value="typing">Typing meter</option>
+        <option value="screen">Screen color sync</option>
+      </select>
+    </label>
+    <label data-for="audio">Audio source
+      <select id="source">
+        <option value="system">System or tab audio</option>
+        <option value="mic">Microphone / default input</option>
+        <option value="demo">Demo wave (no audio)</option>
+      </select>
+    </label>
+    <button id="start" disabled>2. Start</button>
+    <button id="stop" disabled>Stop</button>
+    <button id="restore" disabled>Restore lighting</button>
+  </div>
+  <div class="row">
+    <label>Style
+      <select id="style">
+        <option value="0">Bars from bottom</option>
+        <option value="1">Mirrored from centre</option>
+        <option value="2">Bars from left</option>
+      </select>
+    </label>
+    <label>Color
+      <select id="colorMode">
+        <option value="rainbow">Rainbow</option>
+        <option value="solid">Solid color</option>
+        <option value="auto">Auto shift (audio, max 1 a minute)</option>
+      </select>
+    </label>
+    <label>Pick color <input id="color" type="color" value="#00c8ff"></label>
+    <label>Brightness <input id="brightness" type="range" min="1" max="4" value="4"></label>
+    <label data-for="audio">Sensitivity <input id="sensitivity" type="range" min="0.5" max="2" step="0.1" value="1"></label>
+    <label>Connection
+      <select id="link">
+        <option value="wired">USB cable</option>
+        <option value="dongle">2.4 GHz dongle (experimental)</option>
+      </select>
+    </label>
+  </div>
+  <div class="row">
+    <label>Bar height <input id="height" type="range" min="8" max="12" value="10"></label>
+    <button id="test">Top row test</button>
+  </div>
+  <div class="row">
+    <label data-for="audio anim">Animation
+      <select id="anim"><option value="wave">Wave</option><option value="bounce">Bounce</option><option value="breathe">Breathe</option></select>
+    </label>
+    <label data-for="audio"><span><input id="idle" type="checkbox"> Animate when silent</span></label>
+    <label data-for="timer">Minutes <input id="minutes" type="number" min="1" max="180" value="25"></label>
+    <span data-for="timer">Left: <b id="timeLeft">25:00</b> (restarts on Start)</span>
+  </div>
+  <div class="row">
+    <label>Preset <select id="preset"></select></label>
+    <label>New preset name <input id="presetName" type="text" maxlength="30"></label>
+    <button id="savePreset">Save preset</button>
+  </div>
+  <p id="status">Plug in the keyboard with its cable and press Connect.</p>
+  <p id="info"></p>
+  <h2>Built-in effects</h2>
+  <div class="row">
+    <label>Effect <select id="effect"></select></label>
+    <label>Speed <input id="fxSpeed" type="range" min="0" max="4" value="2"></label>
+    <label>Brightness <input id="fxBrightness" type="range" min="0" max="4" value="4"></label>
+    <label>Color <input id="fxColor" type="color" value="#00c8ff"></label>
+    <label><span><input id="fxRainbow" type="checkbox" checked> Rainbow</span></label>
+    <button id="applyEffect" disabled>Apply effect</button>
+  </div>
+  <h2>Key travel viewer</h2>
+  <div class="row"><label><span><input id="viewer" type="checkbox" disabled> Show how far keys are pressed</span></label></div>
+  <div id="keys"></div>
+  <script src="protocol.js"></script>
+  <script src="dsp.js"></script>
+  <script src="features.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
