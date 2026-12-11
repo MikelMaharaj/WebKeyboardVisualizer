@@ -2,7 +2,7 @@
 
 Unofficial open-source lighting and visualizer app for the MonsGeek FUN60 Ultra. Runs in the browser, no install, no firmware flashing.
 
-**Status: not yet tested on a real keyboard.** The protocol was documented on a related board (MonsGeek M1 V5 HE, firmware v407). Please report whether it works on your FUN60 Ultra.
+**Status: tested on a Monsgeek fun60 Ultra keyboard.** The protocol was documented on a related board (MonsGeek M1 V5 HE, firmware v407). Please report whether it works on your FUN60 Ultra.
 
 ## Features
 - **Show:** audio bars, animations, timer, typing meter, screen color sync (one color for the whole board).
